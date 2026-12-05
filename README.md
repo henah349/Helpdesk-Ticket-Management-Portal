@@ -1,4 +1,5 @@
 
+
 # Helpdesk and Support Ticket Management Portal
 
 A web-based application developed using Python and Django to manage IT support requests efficiently.
