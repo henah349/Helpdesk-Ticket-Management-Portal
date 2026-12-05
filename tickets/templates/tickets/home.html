@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Helpdesk Support Portal</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            color: #333;
+        }
+
+        .navbar {
+            background: #243b64;
+            color: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .navbar span {
+            font-size: 14px;
+            color: #dce6f5;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 85px 20px 65px;
+        }
+
+        .tagline {
+            display: inline-block;
+            background: #e1eafa;
+            color: #2457a6;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            color: #243b64;
+            font-size: 40px;
+            margin: 22px 0 15px;
+        }
+
+        .hero p {
+            color: #626d7c;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 30px;
+            margin: 8px;
+            background: #2457a6;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #173d78;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #2457a6;
+            border: 1px solid #2457a6;
+        }
+
+        .btn-secondary:hover {
+            background: #e8effa;
+        }
+
+        .section-heading {
+            text-align: center;
+            color: #243b64;
+            margin-top: 15px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 25px 20px 65px;
+        }
+
+        .feature {
+            background: white;
+            width: 270px;
+            padding: 30px 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            transition: 0.3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature h3 {
+            color: #2457a6;
+            margin-bottom: 12px;
+        }
+
+        .feature p {
+            color: #687386;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #243b64;
+            text-align: center;
+            padding: 22px;
+            color: white;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .navbar span {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero {
+                padding: 60px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>Helpdesk Portal</h2>
+    <span>Support Made Simple</span>
+</div>
+
+<div class="hero">
+
+    <span class="tagline">IT SUPPORT MANAGEMENT SYSTEM</span>
+
+    <h1>Welcome to Helpdesk Support Portal</h1>
+
+    <p>
+        A centralized platform to raise service requests,
+        track support tickets and manage IT issues efficiently.
+        Get the assistance you need through a simple and organized
+        support management system.
+    </p>
+
+    <div class="buttons">
+        <a href="{% url 'login' %}" class="btn">Login</a>
+
+        <a href="{% url 'register' %}" class="btn btn-secondary">
+            Create an Account
+        </a>
+    </div>
+
+</div>
+
+<h2 class="section-heading">Our Key Features</h2>
+
+<div class="features">
+
+    <div class="feature">
+        <h3>Raise Tickets</h3>
+        <p>
+            Submit your service requests quickly and
+            easily through the portal.
+        </p>
+    </div>
+
+    <div class="feature">
+        <h3>Track Progress</h3>
+        <p>
+            Monitor ticket status and stay informed
+            about your service requests.
+        </p>
+    </div>
+
+    <div class="feature">
+        <h3>Quick Resolution</h3>
+        <p>
+            Support staff can manage assigned tickets
+            and update their resolution status.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    Helpdesk and Support Ticket Management Portal
+</footer>
+
+</body>
+</html>

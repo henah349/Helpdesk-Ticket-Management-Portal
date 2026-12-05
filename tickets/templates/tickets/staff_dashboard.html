@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Support Staff Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        h2 {
+            color: #243b64;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #687386;
+            margin-top: 12px;
+            line-height: 1.6;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #b52a37;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 28px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border-left: 4px solid #2457a6;
+        }
+
+        .card h3 {
+            color: #687386;
+            font-size: 15px;
+            margin: 0 0 15px;
+        }
+
+        .card p {
+            color: #2457a6;
+            font-size: 30px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .ticket-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .ticket-section h3 {
+            color: #243b64;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #e5e9f0;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #2457a6;
+            color: white;
+        }
+
+        tr:hover td {
+            background: #f7f9fc;
+        }
+
+        select {
+            padding: 9px;
+            border: 1px solid #ccd3df;
+            border-radius: 5px;
+            background: white;
+        }
+
+        .update-btn {
+            background: #2457a6;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        .update-btn:hover {
+            background: #173d78;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #687386;
+        }
+
+        @media (max-width: 850px) {
+            .dashboard-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            body {
+                padding: 15px;
+            }
+
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .ticket-section {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h2>Support Staff Dashboard</h2>
+
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">
+                Logout
+            </button>
+        </form>
+
+    </div>
+
+    <p class="subtitle">
+        Welcome, {{ request.user.username }}!<br>
+        View and manage the support tickets assigned to you.
+    </p>
+
+    <div class="dashboard-cards">
+
+        <div class="card">
+            <h3>Total Assigned</h3>
+            <p>{{ total_assigned }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Open</h3>
+            <p>{{ open_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>In Progress</h3>
+            <p>{{ in_progress_count }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Resolved</h3>
+            <p>{{ resolved_count }}</p>
+        </div>
+
+    </div>
+
+    <div class="ticket-section">
+
+        <h3>Assigned Support Tickets</h3>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Ticket Title</th>
+                    <th>Created By</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Update Status</th>
+                    <th>Created On</th>
+                </tr>
+
+                {% for ticket in tickets %}
+
+                <tr>
+
+                    <td>{{ ticket.title }}</td>
+
+                    <td>{{ ticket.created_by.username }}</td>
+
+                    <td>{{ ticket.category }}</td>
+
+                    <td>{{ ticket.priority }}</td>
+
+                    <td>
+                        <form method="POST"
+                              action="{% url 'staff_update_ticket' ticket.id %}">
+
+                            {% csrf_token %}
+
+                            <select name="status">
+
+                                <option value="Open"
+                                    {% if ticket.status == 'Open' %}selected{% endif %}>
+                                    Open
+                                </option>
+
+                                <option value="In Progress"
+                                    {% if ticket.status == 'In Progress' %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="Resolved"
+                                    {% if ticket.status == 'Resolved' %}selected{% endif %}>
+                                    Resolved
+                                </option>
+
+                                <option value="Closed"
+                                    {% if ticket.status == 'Closed' %}selected{% endif %}>
+                                    Closed
+                                </option>
+
+                            </select>
+
+                            <button type="submit" class="update-btn">
+                                Update
+                            </button>
+
+                        </form>
+                    </td>
+
+                    <td>{{ ticket.created_at|date:"d-m-Y H:i" }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="empty">
+                        No tickets have been assigned to you yet.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

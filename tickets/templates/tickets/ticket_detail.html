@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #2457a6;
+        }
+
+        .detail {
+            margin: 18px 0;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #2457a6;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Ticket Details</h2>
+
+    <div class="detail">
+        <span class="label">Ticket ID:</span> #{{ ticket.id }}
+    </div>
+
+    <div class="detail">
+        <span class="label">Title:</span> {{ ticket.title }}
+    </div>
+
+    <div class="detail">
+        <span class="label">Description:</span><br>
+        {{ ticket.description|linebreaksbr }}
+    </div>
+
+    <div class="detail">
+        <span class="label">Category:</span> {{ ticket.category }}
+    </div>
+
+    <div class="detail">
+        <span class="label">Priority:</span> {{ ticket.priority }}
+    </div>
+
+    <div class="detail">
+        <span class="label">Status:</span> {{ ticket.status }}
+    </div>
+
+    <div class="detail">
+        <span class="label">Assigned To:</span>
+        {% if ticket.assigned_to %}
+            {{ ticket.assigned_to.username }}
+        {% else %}
+            Not assigned yet
+        {% endif %}
+    </div>
+
+    <div class="detail">
+        <span class="label">Created On:</span> {{ ticket.created_at|date:"d M Y, h:i A" }}
+    </div>
+
+    <a href="{% url 'my_tickets' %}">Back to My Tickets</a>
+</div>
+
+</body>
+</html>
